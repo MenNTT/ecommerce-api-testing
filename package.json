@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce-api-testing",
+  "version": "1.0.0",
+  "description": "Portfolio: Postman/Newman and SQL testing of a local e-commerce demo API",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "python scripts/run_suite.py",
+    "test:defects": "python scripts/run_suite.py --seed-defects"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "newman": "6.2.3"
+  },
+  "private": true
+}
