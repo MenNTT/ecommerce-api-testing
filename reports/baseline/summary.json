@@ -1,0 +1,36 @@
+{
+  "mode": "baseline",
+  "requests": 30,
+  "request_errors": 0,
+  "assertions": 90,
+  "assertions_failed": 0,
+  "failures": [],
+  "database_checks": [
+    {
+      "check": "DB-01 Order count = 1",
+      "passed": true
+    },
+    {
+      "check": "DB-02 Order total = 1720000",
+      "passed": true
+    },
+    {
+      "check": "DB-03 Order lines match cart",
+      "passed": true
+    },
+    {
+      "check": "DB-04 Stock decremented correctly",
+      "passed": true
+    },
+    {
+      "check": "DB-05 Cart cleared",
+      "passed": true
+    },
+    {
+      "check": "DB-06 No orphaned order lines",
+      "passed": true
+    }
+  ],
+  "newman_exit_code": 0,
+  "database_exit_code": 0
+}

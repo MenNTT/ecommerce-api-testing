@@ -1,0 +1,49 @@
+{
+  "mode": "seeded-defects",
+  "requests": 30,
+  "request_errors": 0,
+  "assertions": 90,
+  "assertions_failed": 3,
+  "failures": [
+    {
+      "request": "API-05 | Case-insensitive search",
+      "message": "expected [] to deeply equal [ 101 ]"
+    },
+    {
+      "request": "API-29 | Keyboard stock after checkout",
+      "message": "expected 5 to deeply equal 2"
+    },
+    {
+      "request": "API-30 | Mouse stock after checkout",
+      "message": "expected 3 to deeply equal 2"
+    }
+  ],
+  "database_checks": [
+    {
+      "check": "DB-01 Order count = 1",
+      "passed": true
+    },
+    {
+      "check": "DB-02 Order total = 1720000",
+      "passed": true
+    },
+    {
+      "check": "DB-03 Order lines match cart",
+      "passed": true
+    },
+    {
+      "check": "DB-04 Stock decremented correctly",
+      "passed": false
+    },
+    {
+      "check": "DB-05 Cart cleared",
+      "passed": true
+    },
+    {
+      "check": "DB-06 No orphaned order lines",
+      "passed": true
+    }
+  ],
+  "newman_exit_code": 1,
+  "database_exit_code": 1
+}

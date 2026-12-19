@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="E-commerce API Testing — Local Demo" tests="30" time="0.176">
+  <testsuite name="API-01 | Valid login" id="eb2ac123-eb9c-4f5e-8414-5c939b546310" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.046">
+    <testcase name="API-01 | HTTP 200" time="0.046" classname="Api01ValidLogin"/>
+    <testcase name="API-01 | JSON content type" time="0.046" classname="Api01ValidLogin"/>
+    <testcase name="API-01 | Valid login" time="0.046" classname="Api01ValidLogin"/>
+  </testsuite>
+  <testsuite name="API-02 | Invalid password" id="70b460a2-3276-4e6e-abd2-2ce9f29afc26" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="API-02 | HTTP 401" time="0.007" classname="Api02InvalidPassword"/>
+    <testcase name="API-02 | JSON content type" time="0.007" classname="Api02InvalidPassword"/>
+    <testcase name="API-02 | Invalid password" time="0.007" classname="Api02InvalidPassword"/>
+  </testsuite>
+  <testsuite name="API-03 | Malformed login payload" id="d37935d4-bfeb-4977-bb28-32d20d0c70f2" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API-03 | HTTP 400" time="0.003" classname="Api03MalformedLoginPayload"/>
+    <testcase name="API-03 | JSON content type" time="0.003" classname="Api03MalformedLoginPayload"/>
+    <testcase name="API-03 | Malformed login payload" time="0.003" classname="Api03MalformedLoginPayload"/>
+  </testsuite>
+  <testsuite name="API-04 | List products" id="acfd0364-a5b5-4eaa-8dc7-7518643da28b" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API-04 | HTTP 200" time="0.004" classname="Api04ListProducts"/>
+    <testcase name="API-04 | JSON content type" time="0.004" classname="Api04ListProducts"/>
+    <testcase name="API-04 | List products" time="0.004" classname="Api04ListProducts"/>
+  </testsuite>
+  <testsuite name="API-05 | Case-insensitive search" id="79265534-7377-42ab-8bb7-e3ec85608cf1" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="1" errors="0" time="0.003">
+    <testcase name="API-05 | HTTP 200" time="0.003" classname="Api05CaseInsensitiveSearch"/>
+    <testcase name="API-05 | JSON content type" time="0.003" classname="Api05CaseInsensitiveSearch"/>
+    <testcase name="API-05 | Case-insensitive search" time="0.003" classname="Api05CaseInsensitiveSearch">
+      <failure type="AssertionFailure" message="expected [] to deeply equal [ 101 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 6cc91871-3825-486b-95fe-1ea1c884b60b.]]>
+        <![CDATA[Collection name: E-commerce API Testing — Local Demo.]]>
+        <![CDATA[Request name: API-05 | Case-insensitive search.]]>
+        <![CDATA[Test description: API-05 | Case-insensitive search.]]>
+        <![CDATA[Error message: expected [] to deeply equal [ 101 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected [] to deeply equal [ 101 ]
+   at Object.eval sandbox-script.js:3:5).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API-06 | Search with no results" id="f9a1805e-69a9-4d40-b621-19074e1ddf18" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API-06 | HTTP 200" time="0.004" classname="Api06SearchWithNoResults"/>
+    <testcase name="API-06 | JSON content type" time="0.004" classname="Api06SearchWithNoResults"/>
+    <testcase name="API-06 | Search with no results" time="0.004" classname="Api06SearchWithNoResults"/>
+  </testsuite>
+  <testsuite name="API-07 | Existing product details" id="1a0ebce4-22e1-43e3-bc89-7c988de7c2c3" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="API-07 | HTTP 200" time="0.006" classname="Api07ExistingProductDetails"/>
+    <testcase name="API-07 | JSON content type" time="0.006" classname="Api07ExistingProductDetails"/>
+    <testcase name="API-07 | Existing product details" time="0.006" classname="Api07ExistingProductDetails"/>
+  </testsuite>
+  <testsuite name="API-08 | Unknown product" id="bc14de2b-bb7a-4e75-9629-d8ae77e7793c" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="API-08 | HTTP 404" time="0.007" classname="Api08UnknownProduct"/>
+    <testcase name="API-08 | JSON content type" time="0.007" classname="Api08UnknownProduct"/>
+    <testcase name="API-08 | Unknown product" time="0.007" classname="Api08UnknownProduct"/>
+  </testsuite>
+  <testsuite name="API-09 | Unauthenticated cart" id="256459cc-f1e9-464b-8788-c46e73734b38" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="API-09 | HTTP 401" time="0.007" classname="Api09UnauthenticatedCart"/>
+    <testcase name="API-09 | JSON content type" time="0.007" classname="Api09UnauthenticatedCart"/>
+    <testcase name="API-09 | Unauthenticated cart" time="0.007" classname="Api09UnauthenticatedCart"/>
+  </testsuite>
+  <testsuite name="API-10 | Initial empty cart" id="f153afff-e651-4dfc-be6e-b9b12f51763e" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.005">
+    <testcase name="API-10 | HTTP 200" time="0.005" classname="Api10InitialEmptyCart"/>
+    <testcase name="API-10 | JSON content type" time="0.005" classname="Api10InitialEmptyCart"/>
+    <testcase name="API-10 | Initial empty cart" time="0.005" classname="Api10InitialEmptyCart"/>
+  </testsuite>
+  <testsuite name="API-11 | Zero quantity" id="d71a1569-0c4e-4370-b361-5056d19a474e" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API-11 | HTTP 400" time="0.004" classname="Api11ZeroQuantity"/>
+    <testcase name="API-11 | JSON content type" time="0.004" classname="Api11ZeroQuantity"/>
+    <testcase name="API-11 | Zero quantity" time="0.004" classname="Api11ZeroQuantity"/>
+  </testsuite>
+  <testsuite name="API-12 | Negative quantity" id="d7265186-304a-4454-852e-97f7b49b4060" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API-12 | HTTP 400" time="0.004" classname="Api12NegativeQuantity"/>
+    <testcase name="API-12 | JSON content type" time="0.004" classname="Api12NegativeQuantity"/>
+    <testcase name="API-12 | Negative quantity" time="0.004" classname="Api12NegativeQuantity"/>
+  </testsuite>
+  <testsuite name="API-13 | Non-integer quantity" id="c70ea0d9-0b75-42ac-b849-1560ff861588" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API-13 | HTTP 400" time="0.003" classname="Api13NonIntegerQuantity"/>
+    <testcase name="API-13 | JSON content type" time="0.003" classname="Api13NonIntegerQuantity"/>
+    <testcase name="API-13 | Non-integer quantity" time="0.003" classname="Api13NonIntegerQuantity"/>
+  </testsuite>
+  <testsuite name="API-14 | Quantity above stock" id="d9e3aa0f-e6ed-43da-8a11-f9d579d47536" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API-14 | HTTP 409" time="0.004" classname="Api14QuantityAboveStock"/>
+    <testcase name="API-14 | JSON content type" time="0.004" classname="Api14QuantityAboveStock"/>
+    <testcase name="API-14 | Quantity above stock" time="0.004" classname="Api14QuantityAboveStock"/>
+  </testsuite>
+  <testsuite name="API-15 | Out-of-stock product" id="86bac2c2-6fbc-4f2f-8cb2-4fe8bdad7b33" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="API-15 | HTTP 409" time="0.006" classname="Api15OutOfStockProduct"/>
+    <testcase name="API-15 | JSON content type" time="0.006" classname="Api15OutOfStockProduct"/>
+    <testcase name="API-15 | Out-of-stock product" time="0.006" classname="Api15OutOfStockProduct"/>
+  </testsuite>
+  <testsuite name="API-16 | Unknown product in cart" id="5e37ed49-8e2d-436e-af78-0d5add02fd65" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API-16 | HTTP 404" time="0.004" classname="Api16UnknownProductInCart"/>
+    <testcase name="API-16 | JSON content type" time="0.004" classname="Api16UnknownProductInCart"/>
+    <testcase name="API-16 | Unknown product in cart" time="0.004" classname="Api16UnknownProductInCart"/>
+  </testsuite>
+  <testsuite name="API-17 | Invalid updates do not mutate cart" id="9d7833f8-0d89-4c91-87a3-6391911e04bf" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API-17 | HTTP 200" time="0.003" classname="Api17InvalidUpdatesDoNotMutateCart"/>
+    <testcase name="API-17 | JSON content type" time="0.003" classname="Api17InvalidUpdatesDoNotMutateCart"/>
+    <testcase name="API-17 | Invalid updates do not mutate cart" time="0.003" classname="Api17InvalidUpdatesDoNotMutateCart"/>
+  </testsuite>
+  <testsuite name="API-18 | Checkout empty cart" id="5a2511ef-46bb-40c5-806a-d9419b69f625" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API-18 | HTTP 409" time="0.003" classname="Api18CheckoutEmptyCart"/>
+    <testcase name="API-18 | JSON content type" time="0.003" classname="Api18CheckoutEmptyCart"/>
+    <testcase name="API-18 | Checkout empty cart" time="0.003" classname="Api18CheckoutEmptyCart"/>
+  </testsuite>
+  <testsuite name="API-19 | Add maximum available quantity" id="4cada57c-5aee-4ef9-87f2-c8af3307a071" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="API-19 | HTTP 200" time="0.007" classname="Api19AddMaximumAvailableQuantity"/>
+    <testcase name="API-19 | JSON content type" time="0.007" classname="Api19AddMaximumAvailableQuantity"/>
+    <testcase name="API-19 | Add maximum available quantity" time="0.007" classname="Api19AddMaximumAvailableQuantity"/>
+  </testsuite>
+  <testsuite name="API-20 | Update existing quantity" id="2262f017-ca93-4a3e-9f8e-f7a22b2f50f0" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="API-20 | HTTP 200" time="0.006" classname="Api20UpdateExistingQuantity"/>
+    <testcase name="API-20 | JSON content type" time="0.006" classname="Api20UpdateExistingQuantity"/>
+    <testcase name="API-20 | Update existing quantity" time="0.006" classname="Api20UpdateExistingQuantity"/>
+  </testsuite>
+  <testsuite name="API-21 | Add second product" id="24e3f4e4-3a9f-4e2f-84ce-981c659df30d" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="API-21 | HTTP 200" time="0.007" classname="Api21AddSecondProduct"/>
+    <testcase name="API-21 | JSON content type" time="0.007" classname="Api21AddSecondProduct"/>
+    <testcase name="API-21 | Add second product" time="0.007" classname="Api21AddSecondProduct"/>
+  </testsuite>
+  <testsuite name="API-22 | Checkout requires authentication" id="16e352aa-4394-4ca7-a69f-d2a1085cf410" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="API-22 | HTTP 401" time="0.002" classname="Api22CheckoutRequiresAuthentication"/>
+    <testcase name="API-22 | JSON content type" time="0.002" classname="Api22CheckoutRequiresAuthentication"/>
+    <testcase name="API-22 | Checkout requires authentication" time="0.002" classname="Api22CheckoutRequiresAuthentication"/>
+  </testsuite>
+  <testsuite name="API-23 | Successful checkout" id="f277becf-df3a-43ed-bd4a-86aff39a07bd" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="API-23 | HTTP 201" time="0.007" classname="Api23SuccessfulCheckout"/>
+    <testcase name="API-23 | JSON content type" time="0.007" classname="Api23SuccessfulCheckout"/>
+    <testcase name="API-23 | Successful checkout" time="0.007" classname="Api23SuccessfulCheckout"/>
+  </testsuite>
+  <testsuite name="API-24 | Cart cleared after checkout" id="7c2d0fb4-c4b5-4f72-9ca7-0e82268c9735" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="API-24 | HTTP 200" time="0.002" classname="Api24CartClearedAfterCheckout"/>
+    <testcase name="API-24 | JSON content type" time="0.002" classname="Api24CartClearedAfterCheckout"/>
+    <testcase name="API-24 | Cart cleared after checkout" time="0.002" classname="Api24CartClearedAfterCheckout"/>
+  </testsuite>
+  <testsuite name="API-25 | Repeat checkout cannot duplicate order" id="4dd1ed07-62ed-4656-8e18-4482bf152345" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API-25 | HTTP 409" time="0.004" classname="Api25RepeatCheckoutCannotDuplicateOrder"/>
+    <testcase name="API-25 | JSON content type" time="0.004" classname="Api25RepeatCheckoutCannotDuplicateOrder"/>
+    <testcase name="API-25 | Repeat checkout cannot duplicate order" time="0.004" classname="Api25RepeatCheckoutCannotDuplicateOrder"/>
+  </testsuite>
+  <testsuite name="API-26 | View created order" id="f9558ecb-1439-4893-9a16-d61064de95bb" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API-26 | HTTP 200" time="0.003" classname="Api26ViewCreatedOrder"/>
+    <testcase name="API-26 | JSON content type" time="0.003" classname="Api26ViewCreatedOrder"/>
+    <testcase name="API-26 | View created order" time="0.003" classname="Api26ViewCreatedOrder"/>
+  </testsuite>
+  <testsuite name="API-27 | Unknown order" id="ba75aadb-510a-43e3-8076-51694c71b566" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="API-27 | HTTP 404" time="0.003" classname="Api27UnknownOrder"/>
+    <testcase name="API-27 | JSON content type" time="0.003" classname="Api27UnknownOrder"/>
+    <testcase name="API-27 | Unknown order" time="0.003" classname="Api27UnknownOrder"/>
+  </testsuite>
+  <testsuite name="API-28 | Order requires authentication" id="de264833-ac0f-436f-8eba-6ad207e6f0bb" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="API-28 | HTTP 401" time="0.004" classname="Api28OrderRequiresAuthentication"/>
+    <testcase name="API-28 | JSON content type" time="0.004" classname="Api28OrderRequiresAuthentication"/>
+    <testcase name="API-28 | Order requires authentication" time="0.004" classname="Api28OrderRequiresAuthentication"/>
+  </testsuite>
+  <testsuite name="API-29 | Keyboard stock after checkout" id="a8d3abc6-9ecb-4feb-bce2-0ea4ef210506" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="1" errors="0" time="0.004">
+    <testcase name="API-29 | HTTP 200" time="0.004" classname="Api29KeyboardStockAfterCheckout"/>
+    <testcase name="API-29 | JSON content type" time="0.004" classname="Api29KeyboardStockAfterCheckout"/>
+    <testcase name="API-29 | Keyboard stock after checkout" time="0.004" classname="Api29KeyboardStockAfterCheckout">
+      <failure type="AssertionFailure" message="expected 5 to deeply equal 2">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 6cc91871-3825-486b-95fe-1ea1c884b60b.]]>
+        <![CDATA[Collection name: E-commerce API Testing — Local Demo.]]>
+        <![CDATA[Request name: API-29 | Keyboard stock after checkout.]]>
+        <![CDATA[Test description: API-29 | Keyboard stock after checkout.]]>
+        <![CDATA[Error message: expected 5 to deeply equal 2.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 5 to deeply equal 2
+   at Object.eval sandbox-script.js:3:29).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="API-30 | Mouse stock after checkout" id="0a0254cd-1e69-42cf-af80-d313a4e6bad9" timestamp="2026-12-19T15:38:22.198Z" tests="3" failures="1" errors="0" time="0.004">
+    <testcase name="API-30 | HTTP 200" time="0.004" classname="Api30MouseStockAfterCheckout"/>
+    <testcase name="API-30 | JSON content type" time="0.004" classname="Api30MouseStockAfterCheckout"/>
+    <testcase name="API-30 | Mouse stock after checkout" time="0.004" classname="Api30MouseStockAfterCheckout">
+      <failure type="AssertionFailure" message="expected 3 to deeply equal 2">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 6cc91871-3825-486b-95fe-1ea1c884b60b.]]>
+        <![CDATA[Collection name: E-commerce API Testing — Local Demo.]]>
+        <![CDATA[Request name: API-30 | Mouse stock after checkout.]]>
+        <![CDATA[Test description: API-30 | Mouse stock after checkout.]]>
+        <![CDATA[Error message: expected 3 to deeply equal 2.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 3 to deeply equal 2
+   at Object.eval sandbox-script.js:3:30).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

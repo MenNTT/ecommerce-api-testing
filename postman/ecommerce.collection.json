@@ -1,0 +1,1043 @@
+{
+  "info": {
+    "name": "E-commerce API Testing \u2014 Local Demo",
+    "description": "Run all requests in sequence against a freshly initialized local demo API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-01 | Valid login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"qa@example.test\", \"password\": \"demo123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-01 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-01 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-01 | Valid login', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.token).to.be.a('string').and.not.empty; pm.environment.set('token', data.token);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-02 | Invalid password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"qa@example.test\", \"password\": \"wrong\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-02 | HTTP 401', function () { pm.response.to.have.status(401); });",
+              "pm.test('API-02 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-02 | Invalid password', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('INVALID_CREDENTIALS');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-03 | Malformed login payload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-03 | HTTP 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('API-03 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-03 | Malformed login payload', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('INVALID_BODY');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-04 | List products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-04 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-04 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-04 | List products', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items.map(p => p.id)).to.eql([101,102,103]); data.items.forEach(p => { pm.expect(p.price).to.be.a('number'); pm.expect(p.stock).to.be.at.least(0); });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-05 | Case-insensitive search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products?q=keyboard"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-05 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-05 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-05 | Case-insensitive search', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items.map(p => p.id)).to.eql([101]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-06 | Search with no results",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products?q=not-found"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-06 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-06 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-06 | Search with no results', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items).to.eql([]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-07 | Existing product details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products/101"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-07 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-07 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-07 | Existing product details', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.id).to.eql(101); pm.expect(data.price).to.eql(490000); pm.expect(data.stock).to.eql(5);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-08 | Unknown product",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-08 | HTTP 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('API-08 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-08 | Unknown product', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('PRODUCT_NOT_FOUND');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-09 | Unauthenticated cart",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-09 | HTTP 401', function () { pm.response.to.have.status(401); });",
+              "pm.test('API-09 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-09 | Unauthenticated cart', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('UNAUTHORIZED');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-10 | Initial empty cart",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/cart"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-10 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-10 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-10 | Initial empty cart', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items).to.eql([]); pm.expect(data.total).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-11 | Zero quantity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/101",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-11 | HTTP 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('API-11 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-11 | Zero quantity', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('INVALID_QUANTITY');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-12 | Negative quantity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/101",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": -1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-12 | HTTP 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('API-12 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-12 | Negative quantity', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('INVALID_QUANTITY');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-13 | Non-integer quantity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/101",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 1.5}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-13 | HTTP 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('API-13 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-13 | Non-integer quantity', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('INVALID_QUANTITY');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-14 | Quantity above stock",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/101",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 6}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-14 | HTTP 409', function () { pm.response.to.have.status(409); });",
+              "pm.test('API-14 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-14 | Quantity above stock', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('INSUFFICIENT_STOCK');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-15 | Out-of-stock product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/103",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-15 | HTTP 409', function () { pm.response.to.have.status(409); });",
+              "pm.test('API-15 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-15 | Out-of-stock product', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('INSUFFICIENT_STOCK');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-16 | Unknown product in cart",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/999",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-16 | HTTP 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('API-16 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-16 | Unknown product in cart', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('PRODUCT_NOT_FOUND');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-17 | Invalid updates do not mutate cart",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/cart"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-17 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-17 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-17 | Invalid updates do not mutate cart', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items).to.eql([]); pm.expect(data.total).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-18 | Checkout empty cart",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-18 | HTTP 409', function () { pm.response.to.have.status(409); });",
+              "pm.test('API-18 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-18 | Checkout empty cart', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('EMPTY_CART');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-19 | Add maximum available quantity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/101",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 5}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-19 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-19 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-19 | Add maximum available quantity', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items[0].quantity).to.eql(5); pm.expect(data.total).to.eql(2450000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-20 | Update existing quantity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/101",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 3}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-20 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-20 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-20 | Update existing quantity', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items.length).to.eql(1); pm.expect(data.items[0].quantity).to.eql(3); pm.expect(data.total).to.eql(1470000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-21 | Add second product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cart/items/102",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-21 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-21 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-21 | Add second product', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items.map(i=>i.product_id)).to.eql([101,102]); pm.expect(data.total).to.eql(1720000);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-22 | Checkout requires authentication",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-22 | HTTP 401', function () { pm.response.to.have.status(401); });",
+              "pm.test('API-22 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-22 | Checkout requires authentication', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('UNAUTHORIZED');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-23 | Successful checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-23 | HTTP 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('API-23 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-23 | Successful checkout', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.id).to.be.a('number'); pm.expect(data.status).to.eql('PLACED'); pm.expect(data.total).to.eql(1720000); pm.environment.set('orderId', data.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-24 | Cart cleared after checkout",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/cart"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-24 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-24 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-24 | Cart cleared after checkout', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items).to.eql([]); pm.expect(data.total).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-25 | Repeat checkout cannot duplicate order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-25 | HTTP 409', function () { pm.response.to.have.status(409); });",
+              "pm.test('API-25 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-25 | Repeat checkout cannot duplicate order', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('EMPTY_CART');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-26 | View created order",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{orderId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-26 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-26 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-26 | View created order', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.id).to.eql(Number(pm.environment.get('orderId'))); pm.expect(data.status).to.eql('PLACED'); pm.expect(data.total).to.eql(1720000); pm.expect(data.items).to.deep.eql([{product_id:101,quantity:3,unit_price:490000},{product_id:102,quantity:1,unit_price:250000}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-27 | Unknown order",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-27 | HTTP 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('API-27 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-27 | Unknown order', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('ORDER_NOT_FOUND');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-28 | Order requires authentication",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{orderId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-28 | HTTP 401', function () { pm.response.to.have.status(401); });",
+              "pm.test('API-28 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-28 | Order requires authentication', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.error).to.eql('UNAUTHORIZED');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-29 | Keyboard stock after checkout",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products/101"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-29 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-29 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-29 | Keyboard stock after checkout', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.stock).to.eql(2);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-30 | Mouse stock after checkout",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/products/102"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API-30 | HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('API-30 | JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "pm.test('API-30 | Mouse stock after checkout', function () {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.stock).to.eql(2);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
